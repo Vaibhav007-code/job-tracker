@@ -26,33 +26,21 @@ useEffect(() =>{
   return(
     <>
     <div className="container">
-    <div><h1>APPLICATIONS</h1></div>
-    <div className="container">
-  <h1>Job Tracker</h1>
-  <p className="subtitle">Track every application.</p>
-  
-  <div className="stats">
-    {['APPLIED', 'INTERVIEW', 'REJECTED', 'OFFER'].map(s => (
-      <div key={s} className="stat-card">
-        <div className="number">{applications.filter(a => a.status === s).length}</div>
-        <div className="label">{s}</div>
-      </div>
-    ))}
-  </div>
-
-  <ApplicationForm form={form} setForms={setForms} handleSubmit={handleSubmit}/>
-  <ApplicationList applications={applications}/>
-</div>
-    <ApplicationList applications={applications}/>
-    <ApplicationForm form={form} setForms={setForms} handleSubmit={handleSubmit}/>
-
-      
-
-
-        
-        
+    <h1>Job Tracker</h1>
+    <p className="subtitle">Track every application.</p>
     
+    <div className="stats">
+      {['APPLIED', 'INTERVIEW', 'REJECTED', 'OFFER'].map(s => (
+        <div key={s} className="stat-card">
+          <div className="number">{applications.filter(a => a.status === s).length}</div>
+          <div className="label">{s}</div>
+        </div>
+      ))}
     </div>
+
+    <ApplicationForm form={form} setForms={setForms} handleSubmit={handleSubmit}/>
+    <ApplicationList applications={applications}/>
+  </div>
     </>
   )
   

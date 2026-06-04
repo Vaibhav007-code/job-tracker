@@ -7,12 +7,12 @@ function App (){
   const [form , setForms]=useState({company:'', role:'', status:'Applied', date_applied: '', notes:''})
   
 const fetchApplication = async()=>{
-  const response = await axios.get('https://job-tracker-hwng.onrender.com')
+  const response = await axios.get('https://job-tracker-hwng.onrender.com/applications')
   setApplications(response.data)
 }
 
 const handleSubmit =  async()=>{
-  await axios.post('https://job-tracker-hwng.onrender.com',form)
+  await axios.post('https://job-tracker-hwng.onrender.com/applications',form)
   fetchApplication();
   setForms ({company: '' , role:'' , status:'Applied' , date_applied:'', notes:''})
 
